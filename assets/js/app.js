@@ -1,4 +1,4 @@
-﻿(function () {
+    (function () {
       const tabOrder = [
         { id: 'inicio', label: 'Inicio' },
         { id: 'procesos', label: 'Procesos' },
@@ -134,14 +134,28 @@
       const drawerBackdrop = document.getElementById('drawerBackdrop');
       const drawerClose = document.getElementById('drawerClose');
 
+      let lastFocusedBeforeDrawer = null;
       function openDrawer() {
+        lastFocusedBeforeDrawer = document.activeElement;
         mobileDrawer.classList.add('open');
         drawerBackdrop.classList.add('open');
+        drawerClose.focus();
       }
       function closeDrawer() {
+        if (!mobileDrawer.classList.contains('open')) return;
         mobileDrawer.classList.remove('open');
         drawerBackdrop.classList.remove('open');
+        if (lastFocusedBeforeDrawer) lastFocusedBeforeDrawer.focus();
       }
+      // Trap Tab/Shift+Tab inside the drawer while it's open
+      mobileDrawer.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab') return;
+        const focusable = mobileDrawer.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])');
+        if (!focusable.length) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
       mobileFab.addEventListener('click', openDrawer);
       mobileNavTrigger.addEventListener('click', openDrawer);
       mobilePrevBtn.addEventListener('click', () => {
@@ -155,6 +169,33 @@
       drawerClose.addEventListener('click', closeDrawer);
       drawerBackdrop.addEventListener('click', closeDrawer);
 
+      // Collapsible "wiki map" on Inicio (keeps mobile scroll short on first load)
+      const wikiMapWrap = document.getElementById('wikiMapWrap');
+      const wikiMapToggle = document.getElementById('wikiMapToggle');
+      wikiMapToggle.addEventListener('click', () => {
+        const expanded = wikiMapWrap.classList.toggle('expanded');
+        wikiMapToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        wikiMapToggle.querySelector('span').textContent = expanded ? 'Ocultar secciones' : 'Ver las 8 secciones';
+      });
+
+      // Swipe left/right on mobile to move between sections (more fluid than tapping arrows)
+      const mainEl = document.querySelector('main');
+      let touchStartX = null, touchStartY = null;
+      mainEl.addEventListener('touchstart', (e) => {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      mainEl.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        touchStartX = null;
+        if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+        const idx = tabOrder.findIndex(t => t.id === activeTabId);
+        if (dx < 0 && idx < tabOrder.length - 1) switchTab(tabOrder[idx + 1].id);
+        else if (dx > 0 && idx > 0) switchTab(tabOrder[idx - 1].id);
+      }, { passive: true });
+
       /* ========================================
          PROCESOS: ACCORDIONS & BALANCE SIMULATOR
          ======================================== */
@@ -163,6 +204,7 @@
           const target = document.getElementById(btn.dataset.target);
           const isOpen = target.classList.toggle('open');
           btn.textContent = isOpen ? 'Ocultar detalle ▴' : 'Ver en la práctica ▾';
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         });
       });
 
@@ -181,6 +223,8 @@
       function setSimMode(mode) {
         simRegBtn.classList.toggle('active', mode === 'regulado');
         simDesBtn.classList.toggle('active', mode === 'desborde');
+        simRegBtn.setAttribute('aria-pressed', mode === 'regulado' ? 'true' : 'false');
+        simDesBtn.setAttribute('aria-pressed', mode === 'desborde' ? 'true' : 'false');
         if (mode === 'regulado') {
           mAtVal.textContent = '85%'; mAtBar.style.width = '85%';
           mAtNote.textContent = 'Logra alternar el foco y recibir instrucciones verbales del entorno.';
@@ -241,6 +285,8 @@
         flowMode = mode;
         flowRegBtn.classList.toggle('active', mode === 'regulado');
         flowDesBtn.classList.toggle('active', mode === 'desborde');
+        flowRegBtn.setAttribute('aria-pressed', mode === 'regulado' ? 'true' : 'false');
+        flowDesBtn.setAttribute('aria-pressed', mode === 'desborde' ? 'true' : 'false');
         flowDiagram.classList.toggle('is-overflow', mode === 'desborde');
 
         document.getElementById('nodeAtSub').textContent = mode === 'regulado' ? 'Foco selectivo' : 'Estrechada';
@@ -265,8 +311,9 @@
       const compTable = document.getElementById('compTable');
       document.querySelectorAll('.filter-pill').forEach(pill => {
         pill.addEventListener('click', () => {
-          document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+          document.querySelectorAll('.filter-pill').forEach(p => { p.classList.remove('active'); p.setAttribute('aria-pressed', 'false'); });
           pill.classList.add('active');
+          pill.setAttribute('aria-pressed', 'true');
           compTable.classList.remove('filter-at', 'filter-em', 'filter-len');
           if (pill.dataset.col !== 'all') {
             compTable.classList.add('filter-' + pill.dataset.col);
@@ -324,7 +371,7 @@
           return;
         }
         // Auto-detect local video.mp4 or video.webm uploaded to the repo
-        const candidates = ['assets/videos/video.mp4', 'assets/videos/video.webm', 'video.mp4', 'video.webm'];
+        const candidates = ['video.mp4', 'video.webm', 'assets/video.mp4', 'assets/videos/video.mp4', 'assets/videos/video.webm'];
         (async () => {
           for (const file of candidates) {
             try {
@@ -351,28 +398,46 @@
       const reflexionBox = document.getElementById('reflexionBox');
 
       if (!reflexionBox.querySelector('img')) {
-        const imgCandidates = ['assets/images/reflexion.jpg', 'assets/images/reflexion.jpeg', 'assets/images/reflexion.png', 'assets/images/reflexion.webp', 'reflexion.jpg', 'reflexion.png'];
+        const imgCandidates = ['assets/images/Reflexion.jpeg', 'assets/images/reflexion.jpg', 'assets/images/reflexion.jpeg', 'assets/images/reflexion.png', 'reflexion.jpg', 'reflexion.jpeg', 'reflexion.png', 'reflexion.webp', 'assets/reflexion.jpg'];
         (function tryNextImg(idx) {
           if (idx >= imgCandidates.length) return;
           const probe = new Image();
           probe.onload = () => {
-            reflexionBox.innerHTML = `<img src="${imgCandidates[idx]}" alt="Reflexión personal manuscrita">`;
+            reflexionBox.innerHTML = `<img src="${imgCandidates[idx]}" alt="Reflexión personal manuscrita" tabindex="0" role="button" aria-label="Ampliar reflexión personal manuscrita">`;
           };
           probe.onerror = () => tryNextImg(idx + 1);
           probe.src = imgCandidates[idx];
         })(0);
       }
 
+      let lastFocusedBeforeLightbox = null;
+      function openLightboxFrom(imgEl) {
+        lightboxImg.src = imgEl.src;
+        lightboxImg.alt = imgEl.alt || 'Reflexión personal manuscrita';
+        lastFocusedBeforeLightbox = document.activeElement;
+        lightbox.classList.add('open');
+        lightboxClose.focus();
+      }
+      function closeLightbox() {
+        if (!lightbox.classList.contains('open')) return;
+        lightbox.classList.remove('open');
+        if (lastFocusedBeforeLightbox) lastFocusedBeforeLightbox.focus();
+      }
       reflexionBox.addEventListener('click', (e) => {
-        if (e.target && e.target.tagName === 'IMG') {
-          lightboxImg.src = e.target.src;
-          lightboxImg.alt = e.target.alt || 'Reflexión personal manuscrita';
-          lightbox.classList.add('open');
+        if (e.target && e.target.tagName === 'IMG') openLightboxFrom(e.target);
+      });
+      reflexionBox.addEventListener('keydown', (e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.tagName === 'IMG') {
+          e.preventDefault();
+          openLightboxFrom(e.target);
         }
       });
-      function closeLightbox() { lightbox.classList.remove('open'); }
       lightboxClose.addEventListener('click', closeLightbox);
       lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+      // Keep Tab/Shift+Tab trapped on the close button while the lightbox is open (it's the only focusable element in it)
+      lightbox.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') { e.preventDefault(); lightboxClose.focus(); }
+      });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeLightbox(); closeDrawer(); } });
 
       /* ========================================
@@ -403,7 +468,7 @@
           div.id = 'q' + i;
           div.innerHTML = `<h3 class="quiz-q-title">${i + 1}. ${item.q}</h3>` +
             item.opts.map((opt, j) => `<button type="button" class="opt" data-q="${i}" data-opt="${j}"><span class="opt-letter">${letters[j]}</span><span>${opt}</span></button>`).join('') +
-            `<div class="exp" id="exp${i}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:2px; color:var(--atencion);"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><div>${item.exp}</div></div>`;
+            `<div class="exp" id="exp${i}" aria-live="polite"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:2px; color:var(--atencion);"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><div>${item.exp}</div></div>`;
           area.appendChild(div);
         });
         area.querySelectorAll('.opt').forEach(btn => btn.addEventListener('click', handleAnswer));

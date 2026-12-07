@@ -23,7 +23,12 @@ Sitio web estático interactivo, responsivo (móvil, tablet y escritorio), sin s
 ## Cómo activar el video (2 opciones)
 
 1. **Subiendo el archivo directamente (recomendado si es local):** sube tu video en `assets/videos/video.mp4` (o `.webm`). La Wiki lo detectará y reproducirá automáticamente.
-2. **Con enlace de YouTube o Google Drive:** edita `index.html`, busca `<iframe id="videoFrame" src=""` y pega cualquier enlace de YouTube (`watch?v=...`, `youtu.be/...`, `shorts/...` o `/embed/...`) o de Google Drive.
+2. **Con Google Drive (recomendado si el archivo es pesado):**
+   1. Sube el video a tu Google Drive.
+   2. Clic derecho → **Compartir** → cambia el acceso a **"Cualquier persona con el enlace"** (como mínimo "Lector"). Si lo dejas en privado, no se podrá reproducir dentro de la Wiki.
+   3. Clic en **Copiar enlace** (se ve así: `https://drive.google.com/file/d/ABC123XYZ/view?usp=sharing`).
+   4. Edita `index.html`, busca `<iframe id="videoFrame" src=""` y pega ese enlace completo dentro de las comillas de `src=""`. La Wiki lo convierte sola al formato de reproducción.
+3. **Con enlace de YouTube:** mismo paso 4 de arriba, pero pegando un enlace de YouTube (`watch?v=...`, `youtu.be/...`, `shorts/...` o `/embed/...`).
 
 ## Cómo activar la foto de la reflexión manuscrita
 

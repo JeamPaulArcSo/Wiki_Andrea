@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es" data-theme="light">
 <head>
   <meta charset="UTF-8">
@@ -11,15 +11,22 @@
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
+  <a href="#main" class="skip-link">Saltar al contenido principal</a>
   <div class="ambient-bg" aria-hidden="true"></div>
 
   <!-- HEADER -->
   <header class="hero">
     <div class="hero-inner">
       <div class="hero-top-bar">
-        <div class="academic-pill">
-          <span class="dot" aria-hidden="true"></span>
-          <span>UNAD · Procesos Psicológicos (402537623) · Fase 5</span>
+        <div class="hero-meta-left">
+          <div class="academic-pill">
+            <span class="dot" aria-hidden="true"></span>
+            <span>UNAD · 402537623 · Fase 5</span>
+          </div>
+          <span class="author-chip">
+            <span class="author-avatar" aria-hidden="true">AM</span>
+            Andrea Carolina Medina Monterroza
+          </span>
         </div>
         <div class="hero-actions">
           <div class="progress-pill" title="Secciones exploradas de la Wiki">
@@ -37,17 +44,7 @@
       </div>
 
       <div class="hero-content">
-        <div>
-          <h1 class="hero-title"><span class="grad">Atención, Emoción y Lenguaje</span> en la vida diaria</h1>
-          <div class="hero-subtitle">
-            <span class="author-chip">
-              <span class="author-avatar" aria-hidden="true">AM</span>
-              Andrea Carolina Medina Monterroza
-            </span>
-            <span>·</span>
-            <span>Wiki académica interactiva · Grupo 402537623_2</span>
-          </div>
-        </div>
+        <h1 class="hero-title"><span class="grad">Atención, Emoción y Lenguaje</span> en la vida diaria</h1>
         <div class="hero-badges" aria-label="Procesos abordados">
           <span class="mini-tag at">Atención</span>
           <span class="mini-tag em">Emoción</span>
@@ -111,7 +108,7 @@
   </div>
 
   <!-- MAIN CONTENT -->
-  <main>
+  <main id="main">
 
     <!-- 1. INICIO -->
     <section class="panel active" id="inicio" role="tabpanel">
@@ -164,25 +161,33 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" id="navMapCard">
         <span class="section-eyebrow">Ruta de navegación</span>
         <h2 class="card-title">Cómo explorar esta Wiki</h2>
-        <p>Selecciona cualquier módulo del mapa o utiliza la barra superior para recorrer la descripción de los procesos, los gráficos interactivos, el caso práctico, el video, la trivia, la reflexión personal, las conclusiones y las referencias.</p>
-        <div class="wiki-map" id="wikiMap">
-          <button type="button" class="map-tile" data-go="procesos"><span class="map-num">01</span><span><span class="map-tile-title">Procesos psicológicos</span><span class="map-tile-desc">Definiciones, citas y simulador de equilibrio</span></span></button>
-          <button type="button" class="map-tile" data-go="graficos"><span class="map-num">02</span><span><span class="map-tile-title">Gráficos interactivos</span><span class="map-tile-desc">Flujo dinámico y cuadro comparativo</span></span></button>
-          <button type="button" class="map-tile" data-go="caso"><span class="map-num">03</span><span><span class="map-tile-title">Caso práctico</span><span class="map-tile-desc">Análisis de “No quiero bañarme”</span></span></button>
-          <button type="button" class="map-tile" data-go="video"><span class="map-num">04</span><span><span class="map-tile-title">Video explicativo</span><span class="map-tile-desc">Presentación audiovisual del caso</span></span></button>
-          <button type="button" class="map-tile" data-go="actividad"><span class="map-num">05</span><span><span class="map-tile-title">Actividad interactiva</span><span class="map-tile-desc">Trivia “¿Quién actúa aquí?” (8 ítems)</span></span></button>
-          <button type="button" class="map-tile" data-go="reflexion"><span class="map-num">06</span><span><span class="map-tile-title">Reflexión personal</span><span class="map-tile-desc">Reflexión manuscrita con zoom</span></span></button>
-          <button type="button" class="map-tile" data-go="conclusiones"><span class="map-num">07</span><span><span class="map-tile-title">Conclusiones</span><span class="map-tile-desc">Síntesis e impacto en la formación</span></span></button>
-          <button type="button" class="map-tile" data-go="referencias"><span class="map-num">08</span><span><span class="map-tile-title">Referencias</span><span class="map-tile-desc">Fuentes académicas copiables</span></span></button>
+        <p>Selecciona cualquier módulo del mapa para ir directo a esa sección: los procesos, los gráficos interactivos, el caso práctico, el video, la trivia, la reflexión personal, las conclusiones y las referencias.</p>
+        <div class="wiki-map-wrap" id="wikiMapWrap">
+          <div class="wiki-map" id="wikiMap">
+            <button type="button" class="map-tile" data-go="procesos"><span class="map-num">01</span><span><span class="map-tile-title">Procesos psicológicos</span><span class="map-tile-desc">Definiciones, citas y simulador de equilibrio</span></span></button>
+            <button type="button" class="map-tile" data-go="graficos"><span class="map-num">02</span><span><span class="map-tile-title">Gráficos interactivos</span><span class="map-tile-desc">Flujo dinámico y cuadro comparativo</span></span></button>
+            <button type="button" class="map-tile" data-go="caso"><span class="map-num">03</span><span><span class="map-tile-title">Caso práctico</span><span class="map-tile-desc">Análisis de “No quiero bañarme”</span></span></button>
+            <button type="button" class="map-tile" data-go="video"><span class="map-num">04</span><span><span class="map-tile-title">Video explicativo</span><span class="map-tile-desc">Presentación audiovisual del caso</span></span></button>
+            <button type="button" class="map-tile" data-go="actividad"><span class="map-num">05</span><span><span class="map-tile-title">Actividad interactiva</span><span class="map-tile-desc">Trivia “¿Quién actúa aquí?” (8 ítems)</span></span></button>
+            <button type="button" class="map-tile" data-go="reflexion"><span class="map-num">06</span><span><span class="map-tile-title">Reflexión personal</span><span class="map-tile-desc">Reflexión manuscrita con zoom</span></span></button>
+            <button type="button" class="map-tile" data-go="conclusiones"><span class="map-num">07</span><span><span class="map-tile-title">Conclusiones</span><span class="map-tile-desc">Síntesis e impacto en la formación</span></span></button>
+            <button type="button" class="map-tile" data-go="referencias"><span class="map-num">08</span><span><span class="map-tile-title">Referencias</span><span class="map-tile-desc">Fuentes académicas copiables</span></span></button>
+          </div>
+          <div class="wiki-map-fade" aria-hidden="true"></div>
         </div>
+        <button type="button" class="wiki-map-toggle" id="wikiMapToggle" aria-expanded="false" aria-controls="wikiMapWrap">
+          <span>Ver las 8 secciones</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
       </div>
     </section>
 
     <!-- 2. PROCESOS -->
     <section class="panel" id="procesos" role="tabpanel">
+      <div class="cards-row-wide cards-row-even">
       <div class="card">
         <span class="section-eyebrow">Marco conceptual</span>
         <h2 class="card-title">Los tres procesos psicológicos</h2>
@@ -206,7 +211,7 @@
             </div>
             <div class="proc-footer">
               <span class="cite">Ballesteros Jiménez (2014)</span>
-              <button type="button" class="proc-detail-toggle" data-target="extra-at">Ver en la práctica ▾</button>
+              <button type="button" class="proc-detail-toggle" data-target="extra-at" aria-expanded="false" aria-controls="extra-at">Ver en la práctica ▾</button>
             </div>
             <div class="proc-extra" id="extra-at">
               <strong>Función clave:</strong> filtra información relevante para aprender o seguir instrucciones. Si queda totalmente capturada por un solo estímulo (como un juego), otras indicaciones externas pasan inadvertidas.
@@ -230,7 +235,7 @@
             </div>
             <div class="proc-footer">
               <span class="cite">Reeve (2010); Gross (2015)</span>
-              <button type="button" class="proc-detail-toggle" data-target="extra-em">Ver en la práctica ▾</button>
+              <button type="button" class="proc-detail-toggle" data-target="extra-em" aria-expanded="false" aria-controls="extra-em">Ver en la práctica ▾</button>
             </div>
             <div class="proc-extra" id="extra-em">
               <strong>Función clave:</strong> orienta la acción ante eventos relevantes. Cuando su intensidad se desborda sin estrategias de regulación, genera descontrol conductual y estrecha el foco atencional.
@@ -254,7 +259,7 @@
             </div>
             <div class="proc-footer">
               <span class="cite">Vigotsky (2021); Duque (2014); Herrera (2019)</span>
-              <button type="button" class="proc-detail-toggle" data-target="extra-len">Ver en la práctica ▾</button>
+              <button type="button" class="proc-detail-toggle" data-target="extra-len" aria-expanded="false" aria-controls="extra-len">Ver en la práctica ▾</button>
             </div>
             <div class="proc-extra" id="extra-len">
               <strong>Función clave:</strong> permite pedir ayuda, negociar y nombrar lo que se siente. Si se bloquea temporalmente o aún está en desarrollo, la persona recurre a expresiones corporales intensas.
@@ -272,8 +277,8 @@
             <p style="margin:0; font-size:0.88rem;">Alterna entre ambos estados para visualizar cómo se coordinan o interfieren entre sí.</p>
           </div>
           <div class="segmented" role="group" aria-label="Selector de estado psicológico">
-            <button type="button" class="active" data-mode="regulado" id="simRegBtn">Estado regulado</button>
-            <button type="button" data-mode="desborde" id="simDesBtn">Desborde emocional</button>
+            <button type="button" class="active" data-mode="regulado" id="simRegBtn" aria-pressed="true">Estado regulado</button>
+            <button type="button" data-mode="desborde" id="simDesBtn" aria-pressed="false">Desborde emocional</button>
           </div>
         </div>
         <div class="sim-meters">
@@ -303,10 +308,12 @@
           </div>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- 3. GRAFICOS -->
     <section class="panel" id="graficos" role="tabpanel">
+      <div class="cards-row-wide">
       <div class="card">
         <div class="sim-header" style="margin-bottom:8px;">
           <div>
@@ -315,8 +322,8 @@
             <p style="margin:0; font-size:0.88rem;">Haz clic en cada bloque del flujo para ver su rol exacto o cambia el escenario.</p>
           </div>
           <div class="segmented" role="group" aria-label="Escenario del diagrama">
-            <button type="button" class="active" data-mode="regulado" id="flowRegBtn">Flujo regulado</button>
-            <button type="button" data-mode="desborde" id="flowDesBtn">En pataleta</button>
+            <button type="button" class="active" data-mode="regulado" id="flowRegBtn" aria-pressed="true">Flujo regulado</button>
+            <button type="button" data-mode="desborde" id="flowDesBtn" aria-pressed="false">En pataleta</button>
           </div>
         </div>
 
@@ -385,20 +392,20 @@
             <h2 class="card-title" style="margin-bottom:0;">Cuadro comparativo</h2>
           </div>
           <div class="filter-pills" role="group" aria-label="Resaltar proceso en la tabla">
-            <button type="button" class="filter-pill active" data-col="all">Todos</button>
-            <button type="button" class="filter-pill" data-col="at">Atención</button>
-            <button type="button" class="filter-pill" data-col="em">Emoción</button>
-            <button type="button" class="filter-pill" data-col="len">Lenguaje</button>
+            <button type="button" class="filter-pill active" data-col="all" aria-pressed="true">Todos</button>
+            <button type="button" class="filter-pill" data-col="at" aria-pressed="false">Atención</button>
+            <button type="button" class="filter-pill" data-col="em" aria-pressed="false">Emoción</button>
+            <button type="button" class="filter-pill" data-col="len" aria-pressed="false">Lenguaje</button>
           </div>
         </div>
         <div class="table-wrap">
           <table class="comp" id="compTable">
             <thead>
               <tr>
-                <th>Dimensión</th>
-                <th class="at col-at">Atención</th>
-                <th class="em col-em">Emoción</th>
-                <th class="len col-len">Lenguaje</th>
+                <th scope="col">Dimensión</th>
+                <th class="at col-at" scope="col">Atención</th>
+                <th class="em col-em" scope="col">Emoción</th>
+                <th class="len col-len" scope="col">Lenguaje</th>
               </tr>
             </thead>
             <tbody>
@@ -436,6 +443,7 @@
           </table>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- 4. CASO PRACTICO -->
@@ -450,6 +458,8 @@
           <p>Cada noche, antes del baño, el niño que cuido está absorto jugando. Al decirle que es hora de bañarse, grita “¡No quiero bañarme!”, llora y se tira al piso. No logra explicar qué le molesta ni negociar una alternativa.</p>
         </div>
 
+        <div class="case-split">
+        <div>
         <h3>Análisis por proceso psicológico</h3>
         <div class="case-lenses">
           <div class="lens-card at">
@@ -474,7 +484,9 @@
             <p>Al estar desbordado emocionalmente, su habla interna aún en desarrollo no alcanza para auto-calmarse ni para verbalizar lo que necesita, así que lo expresa con el cuerpo (gritos, pataleo).</p>
           </div>
         </div>
+        </div>
 
+        <div>
         <h3>Conclusión del caso y estrategias de acompañamiento</h3>
         <p>La pataleta no es “mala conducta” aislada: es el resultado de tres procesos que aún se coordinan de forma inmadura. Acompañar la transición permite que la atención, la emoción y el lenguaje trabajen juntos en lugar de chocar:</p>
 
@@ -495,6 +507,8 @@
             <p>Dar margen de elección fomenta la negociación y devuelve sensación de control.</p>
           </div>
         </div>
+        </div>
+        </div>
       </div>
     </section>
 
@@ -507,7 +521,8 @@
 
         <div class="video-stage">
           <!-- OPCIÓN 1: Pega tu enlace de YouTube en src="" (ej: https://www.youtube.com/watch?v=TU_ID o https://youtu.be/TU_ID) -->
-          <!-- OPCIÓN 2: Sube un archivo llamado video.mp4 a la raíz del repositorio y se reproducirá automáticamente aquí -->
+          <!-- OPCIÓN 2: Pega tu enlace para compartir de Google Drive en src="" (ej: https://drive.google.com/file/d/TU_ID/view) -->
+          <!-- OPCIÓN 3: Sube un archivo llamado video.mp4 a la raíz del repositorio y se reproducirá automáticamente aquí -->
           <iframe
             id="videoFrame"
             src=""
@@ -522,13 +537,13 @@
               <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             </div>
             <h3>Espacio listo para el video explicativo</h3>
-            <p>Sube tu video en <code>assets/videos/video.mp4</code> o pega tu enlace de YouTube en <code>videoFrame</code> para reproducirlo automáticamente aquí.</p>
+            <p>Sube un archivo <code>video.mp4</code> al repositorio, pega tu enlace de YouTube o pega tu enlace de Google Drive en <code>videoFrame</code> para reproducirlo automáticamente aquí.</p>
           </div>
         </div>
 
         <div class="placeholder-note" id="videoPlaceholderNote">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:2px; color:var(--alerta);"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          <div><strong>Cómo activar el video:</strong> sube tu archivo en <code>assets/videos/video.mp4</code> (se detecta solo) <strong>o</strong> pega tu enlace de YouTube (normal o embed) en el <code>src=""</code> del iframe. Recuerda no mostrar el rostro del niño.</div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:2px; color:var(--alerta-ink);"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <div><strong>Cómo activar el video:</strong> sube tu archivo como <code>video.mp4</code> en GitHub (se detecta solo), pega tu enlace de YouTube, <strong>o</strong> pega tu enlace de Google Drive (debe estar compartido como "Cualquier persona con el enlace") en el <code>src=""</code> del iframe. Recuerda no mostrar el rostro del niño.</div>
         </div>
       </div>
     </section>
@@ -575,7 +590,7 @@
           <div class="closing-prompt">
             <strong style="display:block; margin-bottom:4px;">Pregunta de cierre para reflexionar:</strong>
             <p style="font-size:0.9rem; margin:0;">Piensa en un momento de tu vida diaria donde hayas notado claramente la atención, la emoción o el lenguaje “en acción”. ¿Qué aprendiste al identificarlo?</p>
-            <textarea id="closingNote" placeholder="Puedes escribir aquí una nota personal breve (se guarda solo en tu navegador)..."></textarea>
+            <textarea id="closingNote" aria-label="Nota personal breve sobre atención, emoción o lenguaje en tu vida diaria" placeholder="Puedes escribir aquí una nota personal breve (se guarda solo en tu navegador)..."></textarea>
           </div>
 
           <button type="button" class="btn btn-primary" id="restartQuizBtn">Reiniciar actividad</button>
@@ -596,7 +611,7 @@
           </div>
           <div style="font-weight:700; color:var(--text); margin-bottom:6px;">Aquí va la foto de tu reflexión manuscrita</div>
           <div style="font-size:0.86rem; color:var(--text-muted); max-width:460px; margin:0 auto;">
-            Reemplaza el contenido de <code>&lt;div class="reflexion-box"&gt;</code> por <code>assets/images/reflexion.jpg</code> (se detecta automáticamente) con tu foto subida al repositorio.
+            Reemplaza el contenido de <code>&lt;div class="reflexion-box"&gt;</code> por <code>&lt;img src="reflexion.jpg" alt="Reflexión personal manuscrita"&gt;</code> con tu foto subida al repositorio.
           </div>
         </div>
       </div>
@@ -706,4 +721,3 @@
   <script src="assets/js/app.js" defer></script>
 </body>
 </html>
-
