@@ -514,14 +514,74 @@
         gap: 16px;
         align-items: start;
       }
-      .cards-row-wide > .card { margin-bottom: 0; }
+      .cards-row-wide > .card { margin-bottom: 0; padding: 14px 16px; }
+      .cards-row-wide > .card .section-eyebrow { margin-bottom: 2px; }
+      .cards-row-wide > .card h2.card-title { margin-bottom: 4px; font-size: 1.1rem; }
+      .cards-row-wide > .card > p:first-of-type { font-size: 0.82rem; line-height: 1.4; margin-bottom: 0; }
+      .cards-row-wide .grid3 { margin-top: 8px; gap: 10px; }
+      /* Graficos: shrink the flow diagram, inspector, callouts and table
+         so both cards fit on screen beside each other. */
+      .cards-row-wide .flow-node { padding: 8px 10px; min-width: 100px; font-size: 0.78rem; }
+      .cards-row-wide .flow-interactive { margin: 10px 0; gap: 4px; }
+      .cards-row-wide .flow-inspector { padding: 10px 14px; margin-bottom: 10px; }
+      .cards-row-wide .callout { padding: 10px 12px; font-size: 0.78rem; line-height: 1.4; }
+      .cards-row-wide .callout-head { font-size: 0.8rem; margin-bottom: 4px; }
+      .cards-row-wide .table-toolbar { margin-bottom: 8px; }
+      .cards-row-wide table.comp th, .cards-row-wide table.comp td { padding: 7px 10px; font-size: 0.78rem; }
       .cards-row-wide.cards-row-even { grid-template-columns: 1fr 1fr; }
       /* Procesos split: 2 proc-cards per row fills the narrower left
          column better than cramming 3; the simulator's meters go full
          width (1 col) so each bar/label uses the whole right column
          instead of squeezing into 3 tight strips. */
       .cards-row-even .grid3 { grid-template-columns: repeat(2, 1fr); }
-      .cards-row-even .sim-meters { grid-template-columns: 1fr; }
+      /* Stay 3 columns (1 row) here: a single stacked column of 3 meters
+         made the simulator taller than the proc-card column, forcing
+         scroll. One compact row keeps the whole section on screen. */
+      .cards-row-even .sim-meters { gap: 8px; }
+      .cards-row-even .meter-box { padding: 10px; }
+      .cards-row-even .meter-note { font-size: 0.74rem; line-height: 1.3; }
+      .cards-row-even .sim-header { margin-bottom: 10px; }
+      /* Procesos at this width still has 2 rows of proc-cards stacked
+         beside the simulator; trim every card to its essentials so the
+         whole section fits one screen without scrolling. */
+      .cards-row-even .proc-card {
+        padding: 10px 12px;
+        gap: 4px;
+      }
+      .cards-row-even .proc-icon-wrap { width: 28px; height: 28px; border-radius: 8px; }
+      .cards-row-even .proc-card h3 { font-size: 0.95rem; margin-top: 2px; }
+      .cards-row-even .proc-card .proc-desc {
+        font-size: 0.78rem;
+        line-height: 1.3;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .cards-row-even .proc-tags { display: none; }
+      .cards-row-even .proc-footer { padding-top: 7px; }
+      .cards-row-even .proc-badge { font-size: 0.64rem; padding: 3px 8px; }
+      .cards-row-even .proc-footer .cite { display: none; }
+      .cards-row-even .proc-detail-toggle { font-size: 0.72rem; }
+      /* Every single-card panel (video, reflexion, actividad, referencias):
+         tighten the card shell itself so content has more room to fit
+         one screen without the page needing to scroll. */
+      .panel > .card { padding: 14px 18px; }
+      .panel > .card > p:first-of-type { margin-bottom: 8px; font-size: 0.85rem; }
+      /* Referencias: 2 columns instead of a single stacked list halves
+         the row count so the bibliography fits on one screen too. */
+      .ref-list { grid-template-columns: 1fr 1fr; margin-top: 8px; gap: 8px; }
+      .ref-item { padding: 9px 12px; }
+      .ref-text { font-size: 0.82rem; line-height: 1.35; }
+      /* Actividad (quiz): tighten option rows, spacing and the result
+         ring area so a full question fits without scrolling.
+         #quizArea scoping beats the base rules' specificity. */
+      #quizArea .quiz-meta { margin-bottom: 8px; }
+      #quizArea .quiz-bar, #quizArea .quiz-dots { margin-bottom: 10px; }
+      #quizArea .quiz-q-title { font-size: 1.02rem; margin-bottom: 10px; }
+      #quizArea .opt { padding: 9px 14px; margin-bottom: 7px; font-size: 0.86rem; }
+      #quizArea .exp { margin-top: 8px; padding: 10px 14px; font-size: 0.82rem; }
+      #quizArea .quiz-nav { margin-top: 12px; padding-top: 10px; }
     }
 
     /* Cards */
@@ -1199,9 +1259,23 @@
       margin: 14px 0 22px;
     }
     @media (min-width: 1240px) {
-      /* Side by side instead of stacked: halves this section's height */
-      .case-split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
-      .case-split .case-lenses, .case-split .strategy-grid { grid-template-columns: 1fr; }
+      /* Side by side instead of stacked: halves this section's height.
+         Keep lenses/strategies as one compact row of 3 (not stacked
+         1-column) so each half pane stays short too. */
+      .case-split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+      .case-split .case-lenses { margin: 8px 0; gap: 8px; }
+      .case-split .lens-card { padding: 8px; }
+      .case-split .lens-card p { font-size: 0.74rem; line-height: 1.3; }
+      .case-split .lens-header { font-size: 0.78rem; margin-bottom: 3px; }
+      .case-split .strategy-grid { margin-top: 8px; gap: 6px; }
+      .case-split .strategy-item { padding: 8px; }
+      .case-split .strategy-item p { font-size: 0.72rem; line-height: 1.3; }
+      .case-split .strategy-item strong { font-size: 0.82rem; margin-bottom: 2px; }
+      .case-split .strategy-step { margin-bottom: 2px; }
+      .case-quote { padding: 9px 14px; margin: 8px 0 10px; }
+      .case-quote p { font-size: 0.92rem; line-height: 1.4; }
+      .case-split h3 { margin: 0 0 4px; font-size: 0.9rem; }
+      .case-split > div > p { font-size: 0.78rem; line-height: 1.35; margin-bottom: 3px; }
     }
     .lens-card {
       padding: 18px;
@@ -1263,7 +1337,9 @@
        ======================================== */
     .video-stage {
       position: relative;
-      width: 100%;
+      width: min(100%, calc(38vh * 16 / 9));
+      max-width: 100%;
+      margin: 0 auto;
       aspect-ratio: 16 / 9;
       border-radius: var(--radius-md);
       overflow: hidden;
@@ -1622,14 +1698,14 @@
     .reflexion-box {
       border: 2px dashed var(--atencion-border);
       border-radius: var(--radius-lg);
-      padding: clamp(22px, 4vw, 38px);
+      padding: clamp(14px, 2.4vw, 24px);
       text-align: center;
       background: var(--bg);
       transition: border-color 0.2s ease;
     }
     .reflexion-box img {
       max-width: 100%;
-      max-height: 620px;
+      max-height: min(620px, 30vh);
       object-fit: contain;
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-lg);
