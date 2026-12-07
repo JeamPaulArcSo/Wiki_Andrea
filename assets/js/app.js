@@ -370,22 +370,25 @@
           }
           return;
         }
-        // Auto-detect local video.mp4 or video.webm uploaded to the repo
+        // Auto-detect a local video uploaded to the repo. Probed by actually
+        // loading it in a <video> element (like the reflexion <img> probe)
+        // instead of fetch(HEAD, ...): some static hosts don't answer HEAD
+        // requests the way fetch() expects, which silently breaks detection.
         const candidates = ['video.mp4', 'video.webm', 'assets/video.mp4', 'assets/videos/video.mp4', 'assets/videos/video.webm', 'assets/videos/Video_Andrea.mp4'];
-        (async () => {
-          for (const file of candidates) {
-            try {
-              const res = await fetch(file, { method: 'HEAD' });
-              if (res.ok) {
-                videoFrame.style.display = 'none';
-                localVideo.src = file;
-                localVideo.classList.add('active');
-                showVideoReady();
-                return;
-              }
-            } catch (e) {}
-          }
-        })();
+        (function tryNextVideo(idx) {
+          if (idx >= candidates.length) return;
+          const file = candidates[idx];
+          const probe = document.createElement('video');
+          probe.preload = 'metadata';
+          probe.onloadedmetadata = () => {
+            videoFrame.style.display = 'none';
+            localVideo.src = file;
+            localVideo.classList.add('active');
+            showVideoReady();
+          };
+          probe.onerror = () => tryNextVideo(idx + 1);
+          probe.src = file;
+        })(0);
       }
       initVideoPlayer();
 
