@@ -371,7 +371,7 @@
           return;
         }
         // Auto-detect local video.mp4 or video.webm uploaded to the repo
-        const candidates = ['video.mp4', 'video.webm', 'assets/video.mp4', 'assets/videos/video.mp4', 'assets/videos/video.webm'];
+        const candidates = ['video.mp4', 'video.webm', 'assets/video.mp4', 'assets/videos/video.mp4', 'assets/videos/video.webm', 'assets/videos/Video_Andrea.mp4'];
         (async () => {
           for (const file of candidates) {
             try {
