@@ -10,12 +10,15 @@ services:
       - path: /*
         name: X-Content-Type-Options
         value: nosniff
-      - path: /*.mp4
+      - path: /assets/videos/*
         name: Cache-Control
         value: public, max-age=3600
-      - path: /*.jpg
+      - path: /assets/images/*
         name: Cache-Control
         value: public, max-age=86400
-      - path: /*.png
+      - path: /assets/css/*
         name: Cache-Control
-        value: public, max-age=86400
+        value: public, max-age=3600
+      - path: /assets/js/*
+        name: Cache-Control
+        value: public, max-age=3600
